@@ -1187,16 +1187,16 @@ video, canvas, svg { max-width: 100%; }
 
       function accessErrorMessage(error) {
         const messages = {
-          NOT_AUTHORIZED: "Ã Â¸Å¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â£Ã Â¸â„¢Ã Â¸ÂµÃ Â¹â€°Ã Â¹â€žÃ Â¸Â¡Ã Â¹Ë†Ã Â¸Â¡Ã Â¸ÂµÃ Â¸ÂªÃ Â¸Â´Ã Â¸â€”Ã Â¸ËœÃ Â¸Â´Ã Â¹Å’Ã Â¹â‚¬Ã Â¸â€šÃ Â¹â€°Ã Â¸Â²Ã Â¹Æ’Ã Â¸Å Ã Â¹â€°Ã Â¸â€¡Ã Â¸Â²Ã Â¸â„¢ Ã Â¸ÂÃ Â¸Â£Ã Â¸Â¸Ã Â¸â€œÃ Â¸Â²Ã Â¸â€¢Ã Â¸Â´Ã Â¸â€Ã Â¸â€¢Ã Â¹Ë†Ã Â¸Â­Ã Â¸Å“Ã Â¸Â¹Ã Â¹â€°Ã Â¸â€Ã Â¸Â¹Ã Â¹ÂÃ Â¸Â¥",
-          BADGE_NOT_AUTHORIZED: "Ã Â¹â€žÃ Â¸Â¡Ã Â¹Ë†Ã Â¸Å¾Ã Â¸Å¡Ã Â¸Â£Ã Â¸Â«Ã Â¸Â±Ã Â¸ÂªÃ Â¸Å¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â£Ã Â¸Å¾Ã Â¸â„¢Ã Â¸Â±Ã Â¸ÂÃ Â¸â€¡Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â«Ã Â¸Â£Ã Â¸Â·Ã Â¸Â­Ã Â¸Å¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â£Ã Â¸â€“Ã Â¸Â¹Ã Â¸ÂÃ Â¸â€ºÃ Â¸Â´Ã Â¸â€Ã Â¹Æ’Ã Â¸Å Ã Â¹â€°Ã Â¸â€¡Ã Â¸Â²Ã Â¸â„¢",
-          NO_ACTIVE_EVENT: "Ã Â¸â€šÃ Â¸â€œÃ Â¸Â°Ã Â¸â„¢Ã Â¸ÂµÃ Â¹â€°Ã Â¸Â¢Ã Â¸Â±Ã Â¸â€¡Ã Â¹â€žÃ Â¸Â¡Ã Â¹Ë†Ã Â¸Â¡Ã Â¸ÂµÃ Â¸Â£Ã Â¸Â­Ã Â¸Å¡Ã Â¸ÂÃ Â¸Â´Ã Â¸Ë†Ã Â¸ÂÃ Â¸Â£Ã Â¸Â£Ã Â¸Â¡Ã Â¸â€”Ã Â¸ÂµÃ Â¹Ë†Ã Â¹â‚¬Ã Â¸â€ºÃ Â¸Â´Ã Â¸â€Ã Â¹Æ’Ã Â¸Â«Ã Â¹â€°Ã Â¹â‚¬Ã Â¸Â¥Ã Â¹Ë†Ã Â¸â„¢",
-          EVENT_NOT_ACTIVE: "Ã Â¸Â£Ã Â¸Â­Ã Â¸Å¡Ã Â¸ÂÃ Â¸Â´Ã Â¸Ë†Ã Â¸ÂÃ Â¸Â£Ã Â¸Â£Ã Â¸Â¡Ã Â¸â„¢Ã Â¸ÂµÃ Â¹â€°Ã Â¸â€ºÃ Â¸Â´Ã Â¸â€Ã Â¹ÂÃ Â¸Â¥Ã Â¹â€°Ã Â¸Â§",
-          GAME_ALREADY_PLAYED: "Ã Â¸Å¾Ã Â¸â„¢Ã Â¸Â±Ã Â¸ÂÃ Â¸â€¡Ã Â¸Â²Ã Â¸â„¢Ã Â¸â€žÃ Â¸â„¢Ã Â¸â„¢Ã Â¸ÂµÃ Â¹â€°Ã Â¹Æ’Ã Â¸Å Ã Â¹â€°Ã Â¸ÂªÃ Â¸Â´Ã Â¸â€”Ã Â¸ËœÃ Â¸Â´Ã Â¹Å’Ã Â¹â‚¬Ã Â¸ÂÃ Â¸Â¡Ã Â¸â„¢Ã Â¸ÂµÃ Â¹â€°Ã Â¹â€žÃ Â¸â€ºÃ Â¹ÂÃ Â¸Â¥Ã Â¹â€°Ã Â¸Â§",
-          GAME_NOT_AVAILABLE: "Ã Â¹â‚¬Ã Â¸ÂÃ Â¸Â¡Ã Â¸â„¢Ã Â¸ÂµÃ Â¹â€°Ã Â¸Â¢Ã Â¸Â±Ã Â¸â€¡Ã Â¹â€žÃ Â¸Â¡Ã Â¹Ë†Ã Â¹â‚¬Ã Â¸â€ºÃ Â¸Â´Ã Â¸â€Ã Â¹Æ’Ã Â¸Â«Ã Â¹â€°Ã Â¹â‚¬Ã Â¸Â¥Ã Â¹Ë†Ã Â¸â„¢",
-          EMPLOYEE_SESSION_EXPIRED: "Ã Â¹â‚¬Ã Â¸â€¹Ã Â¸ÂªÃ Â¸Å Ã Â¸Â±Ã Â¸â„¢Ã Â¸Â«Ã Â¸Â¡Ã Â¸â€Ã Â¸Â­Ã Â¸Â²Ã Â¸Â¢Ã Â¸Â¸ Ã Â¸ÂÃ Â¸Â£Ã Â¸Â¸Ã Â¸â€œÃ Â¸Â²Ã Â¸ÂªÃ Â¹ÂÃ Â¸ÂÃ Â¸â„¢Ã Â¸Å¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â­Ã Â¸ÂµÃ Â¸ÂÃ Â¸â€žÃ Â¸Â£Ã Â¸Â±Ã Â¹â€°Ã Â¸â€¡",
-          EMPLOYEE_INACTIVE: "Ã Â¸Å¡Ã Â¸Â±Ã Â¸ÂÃ Â¸Å Ã Â¸ÂµÃ Â¸Å¾Ã Â¸â„¢Ã Â¸Â±Ã Â¸ÂÃ Â¸â€¡Ã Â¸Â²Ã Â¸â„¢Ã Â¸â„¢Ã Â¸ÂµÃ Â¹â€°Ã Â¸â€“Ã Â¸Â¹Ã Â¸ÂÃ Â¸â€ºÃ Â¸Â´Ã Â¸â€Ã Â¹Æ’Ã Â¸Å Ã Â¹â€°Ã Â¸â€¡Ã Â¸Â²Ã Â¸â„¢"
+          NOT_AUTHORIZED: "บัตรนี้ไม่มีสิทธิ์เข้าร่วมเกม กรุณาติดต่อผู้ดูแล",
+          BADGE_NOT_AUTHORIZED: "ไม่พบบัตรพนักงานนี้ หรือบัตรถูกปิดใช้งาน",
+          NO_ACTIVE_EVENT: "ยังไม่มีรอบกิจกรรมที่เปิดให้เล่น",
+          EVENT_NOT_ACTIVE: "รอบกิจกรรมนี้ปิดแล้ว",
+          GAME_ALREADY_PLAYED: "คุณใช้สิทธิ์เล่นเกมนี้แล้ว",
+          GAME_NOT_AVAILABLE: "เกมนี้ยังไม่เปิดให้เล่น",
+          EMPLOYEE_SESSION_EXPIRED: "เซสชันหมดอายุ กรุณาสแกนบัตรอีกครั้ง",
+          EMPLOYEE_INACTIVE: "บัญชีพนักงานนี้ถูกปิดใช้งาน"
         };
-        return messages[error.code] || error.message || "Ã Â¸Â£Ã Â¸Â°Ã Â¸Å¡Ã Â¸Å¡Ã Â¹â€žÃ Â¸Â¡Ã Â¹Ë†Ã Â¸ÂªÃ Â¸Â²Ã Â¸Â¡Ã Â¸Â²Ã Â¸Â£Ã Â¸â€“Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë†Ã Â¸ÂªÃ Â¸Â­Ã Â¸Å¡Ã Â¸ÂªÃ Â¸Â´Ã Â¸â€”Ã Â¸ËœÃ Â¸Â´Ã Â¹Å’Ã Â¹â€žÃ Â¸â€Ã Â¹â€°";
+        return messages[error?.code] || "ตรวจสอบบัตรไม่สำเร็จ กรุณาลองอีกครั้ง";
       }
 
       function showAccessNotice(message) {
@@ -1206,7 +1206,7 @@ video, canvas, svg { max-width: 100%; }
         dialog.className = "employee-scan-dialog-v6";
         dialog.setAttribute("role", "alertdialog");
         const title = document.createElement("h2");
-        title.textContent = "Ã Â¹â‚¬Ã Â¸â€šÃ Â¹â€°Ã Â¸Â²Ã Â¹â‚¬Ã Â¸ÂÃ Â¸Â¡Ã Â¹â€žÃ Â¸Â¡Ã Â¹Ë†Ã Â¹â€žÃ Â¸â€Ã Â¹â€°";
+        title.textContent = "เข้าเกมไม่ได้";
         title.className = "text-xl font-black";
         const detail = document.createElement("p");
         detail.className = "employee-scan-status-v6";
@@ -1214,7 +1214,7 @@ video, canvas, svg { max-width: 100%; }
         const close = document.createElement("button");
         close.type = "button";
         close.className = "employee-scan-close-v6";
-        close.textContent = "Ã Â¸â€ºÃ Â¸Â´Ã Â¸â€";
+        close.textContent = "ปิด";
         close.addEventListener("click", () => overlay.remove());
         dialog.append(title, detail, close);
         overlay.append(dialog);
@@ -1244,7 +1244,7 @@ video, canvas, svg { max-width: 100%; }
             attempt_id: result.attempt_id,
             started_at: result.started_at
           }));
-          if (statusElement) statusElement.textContent = "Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë†Ã Â¸ÂªÃ Â¸Â­Ã Â¸Å¡Ã Â¸ÂªÃ Â¸Â´Ã Â¸â€”Ã Â¸ËœÃ Â¸Â´Ã Â¹Å’Ã Â¹ÂÃ Â¸Â¥Ã Â¹â€°Ã Â¸Â§ Ã Â¸ÂÃ Â¸Â³Ã Â¸Â¥Ã Â¸Â±Ã Â¸â€¡Ã Â¹â‚¬Ã Â¸â€šÃ Â¹â€°Ã Â¸Â²Ã Â¹â‚¬Ã Â¸ÂÃ Â¸Â¡...";
+          if (statusElement) statusElement.textContent = "ยืนยันสิทธิ์แล้ว กำลังเข้าเกม...";
           pendingGameCard = card;
           launchAuthorizedGame(card);
         } catch (error) {
@@ -1277,7 +1277,7 @@ video, canvas, svg { max-width: 100%; }
           employeeSessionCache = session;
           sessionStorage.setItem(sessionStorageKey, JSON.stringify(session));
           updateEmployeeProfile();
-          statusElement.textContent = "Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë†Ã Â¸ÂªÃ Â¸Â­Ã Â¸Å¡Ã Â¸Å¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â£Ã Â¸ÂªÃ Â¸Â³Ã Â¹â‚¬Ã Â¸Â£Ã Â¹â€¡Ã Â¸Ë† Ã Â¸ÂÃ Â¸Â³Ã Â¸Â¥Ã Â¸Â±Ã Â¸â€¡Ã Â¸Ë†Ã Â¸Â­Ã Â¸â€¡Ã Â¸ÂªÃ Â¸Â´Ã Â¸â€”Ã Â¸ËœÃ Â¸Â´Ã Â¹Å’Ã Â¹â‚¬Ã Â¸ÂÃ Â¸Â¡...";
+          statusElement.textContent = "สแกนบัตรสำเร็จ กำลังตรวจสอบสิทธิ์...";
           const card = pendingGameCard;
           if (card) {
             await startGameForCard(card, session, statusElement);
@@ -1510,7 +1510,6 @@ video, canvas, svg { max-width: 100%; }
         scannerOverlay = overlay;
 
         if (!backendConfiguration()) {
-          status.textContent = "Ã Â¸Â£Ã Â¸Â°Ã Â¸Å¡Ã Â¸Å¡Ã Â¸Â¢Ã Â¸Â±Ã Â¸â€¡Ã Â¹â€žÃ Â¸Â¡Ã Â¹Ë†Ã Â¹â€žÃ Â¸â€Ã Â¹â€°Ã Â¹â‚¬Ã Â¸Å Ã Â¸Â·Ã Â¹Ë†Ã Â¸Â­Ã Â¸Â¡Ã Â¸â€¢Ã Â¹Ë†Ã Â¸Â­Ã Â¸ÂÃ Â¸Â²Ã Â¸â„¢Ã Â¸â€šÃ Â¹â€°Ã Â¸Â­Ã Â¸Â¡Ã Â¸Â¹Ã Â¸Â¥ Supabase Ã Â¸Ë†Ã Â¸Â¶Ã Â¸â€¡Ã Â¸Â¢Ã Â¸Â±Ã Â¸â€¡Ã Â¹â€žÃ Â¸Â¡Ã Â¹Ë†Ã Â¸ÂªÃ Â¸Â²Ã Â¸Â¡Ã Â¸Â²Ã Â¸Â£Ã Â¸â€“Ã Â¸Â¢Ã Â¸Â·Ã Â¸â„¢Ã Â¸Â¢Ã Â¸Â±Ã Â¸â„¢Ã Â¸Å¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â«Ã Â¸Â£Ã Â¸Â·Ã Â¸Â­Ã Â¹â‚¬Ã Â¸â€šÃ Â¹â€°Ã Â¸Â²Ã Â¹â‚¬Ã Â¸ÂÃ Â¸Â¡Ã Â¹â€žÃ Â¸â€Ã Â¹â€°";
           status.textContent = "ระบบยังไม่ได้เชื่อมต่อฐานข้อมูล Supabase จึงยังไม่สามารถยืนยันบัตรหรือเข้าเกมได้";
           return;
         }
@@ -1554,7 +1553,7 @@ video, canvas, svg { max-width: 100%; }
           }
         }
         if (!Detector || !navigator.mediaDevices?.getUserMedia) {
-          status.textContent = "Ã Â¹â‚¬Ã Â¸Å¡Ã Â¸Â£Ã Â¸Â²Ã Â¸Â§Ã Â¹Å’Ã Â¹â‚¬Ã Â¸â€¹Ã Â¸Â­Ã Â¸Â£Ã Â¹Å’Ã Â¸â„¢Ã Â¸ÂµÃ Â¹â€°Ã Â¹â€žÃ Â¸Â¡Ã Â¹Ë†Ã Â¸Â£Ã Â¸Â­Ã Â¸â€¡Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸ÂªÃ Â¹ÂÃ Â¸ÂÃ Â¸â„¢Ã Â¸Å“Ã Â¹Ë†Ã Â¸Â²Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â¥Ã Â¹â€°Ã Â¸Â­Ã Â¸â€¡ Ã Â¸ÂÃ Â¸Â£Ã Â¸Â¸Ã Â¸â€œÃ Â¸Â²Ã Â¹Æ’Ã Â¸Å Ã Â¹â€° Chrome Ã Â¸Â«Ã Â¸Â£Ã Â¸Â·Ã Â¸Â­ Edge Ã Â¸Â£Ã Â¸Â¸Ã Â¹Ë†Ã Â¸â„¢Ã Â¸Â¥Ã Â¹Ë†Ã Â¸Â²Ã Â¸ÂªÃ Â¸Â¸Ã Â¸â€Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¸Â­Ã Â¸â„¢Ã Â¸Â¸Ã Â¸ÂÃ Â¸Â²Ã Â¸â€¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¹Æ’Ã Â¸Å Ã Â¹â€°Ã Â¸ÂÃ Â¸Â¥Ã Â¹â€°Ã Â¸Â­Ã Â¸â€¡";
+          status.textContent = "เบราว์เซอร์นี้ไม่รองรับการใช้กล้อง กรุณาเปิดด้วย Chrome หรือ Edge";
           return;
         }
 
@@ -1565,7 +1564,7 @@ video, canvas, svg { max-width: 100%; }
           const formats = ["qr_code", "code_128", "code_39", "ean_13", "ean_8"]
             .filter((format) => availableFormats.includes(format));
           if (!formats.length) {
-            status.textContent = "Ã Â¸Â­Ã Â¸Â¸Ã Â¸â€ºÃ Â¸ÂÃ Â¸Â£Ã Â¸â€œÃ Â¹Å’Ã Â¸â„¢Ã Â¸ÂµÃ Â¹â€°Ã Â¹â€žÃ Â¸Â¡Ã Â¹Ë†Ã Â¸Â£Ã Â¸Â­Ã Â¸â€¡Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸Â£Ã Â¸Â¹Ã Â¸â€ºÃ Â¹ÂÃ Â¸Å¡Ã Â¸Å¡ QR Ã Â¸Â«Ã Â¸Â£Ã Â¸Â·Ã Â¸Â­Ã Â¸Å¡Ã Â¸Â²Ã Â¸Â£Ã Â¹Å’Ã Â¹â€šÃ Â¸â€žÃ Â¹â€°Ã Â¸â€Ã Â¸Å¡Ã Â¸â„¢Ã Â¸Å¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â£";
+            status.textContent = "อุปกรณ์นี้ไม่รองรับการอ่าน QR กรุณาลองใช้เบราว์เซอร์อื่น";
             return;
           }
           const detector = new Detector({ formats });
@@ -1580,7 +1579,7 @@ video, canvas, svg { max-width: 100%; }
           scannerStream = stream;
           video.srcObject = stream;
           await video.play();
-          status.textContent = "Ã Â¸Â§Ã Â¸Â²Ã Â¸â€¡Ã Â¸Å¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â£Ã Â¹â€žÃ Â¸Â§Ã Â¹â€°Ã Â¹Æ’Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â£Ã Â¸Â­Ã Â¸Å¡Ã Â¸ÂÃ Â¸Â¥Ã Â¹â€°Ã Â¸Â­Ã Â¸â€¡ Ã Â¸Â£Ã Â¸Â°Ã Â¸Å¡Ã Â¸Å¡Ã Â¸Ë†Ã Â¸Â°Ã Â¸ÂªÃ Â¹ÂÃ Â¸ÂÃ Â¸â„¢Ã Â¹Æ’Ã Â¸Â«Ã Â¹â€°Ã Â¸Â­Ã Â¸Â±Ã Â¸â€¢Ã Â¹â€šÃ Â¸â„¢Ã Â¸Â¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´";
+          status.textContent = "วาง QR code ให้ชัดในกรอบกล้อง ระบบจะสแกนอัตโนมัติ";
 
           let busy = false;
           let lastDetectedValue = "";
@@ -1594,23 +1593,23 @@ video, canvas, svg { max-width: 100%; }
               );
               if (scanned && scanned.rawValue !== lastDetectedValue) {
                 lastDetectedValue = scanned.rawValue;
-                status.textContent = "Ã Â¸ÂªÃ Â¹ÂÃ Â¸ÂÃ Â¸â„¢Ã Â¸ÂªÃ Â¸Â³Ã Â¹â‚¬Ã Â¸Â£Ã Â¹â€¡Ã Â¸Ë† Ã Â¸ÂÃ Â¸Â³Ã Â¸Â¥Ã Â¸Â±Ã Â¸â€¡Ã Â¸â€¢Ã Â¸Â£Ã Â¸Â§Ã Â¸Ë†Ã Â¸ÂªÃ Â¸Â­Ã Â¸Å¡Ã Â¸Å¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â£...";
+                status.textContent = "อ่าน QR สำเร็จ กำลังตรวจสอบบัตร...";
                 await verifyBadgeAndStartGame(scanned.rawValue, status);
               } else if (!scanned) {
                 lastDetectedValue = "";
               }
             } catch (error) {
-              status.textContent = `Ã Â¸ÂªÃ Â¹ÂÃ Â¸ÂÃ Â¸â„¢Ã Â¹â€žÃ Â¸Â¡Ã Â¹Ë†Ã Â¸ÂªÃ Â¸Â³Ã Â¹â‚¬Ã Â¸Â£Ã Â¹â€¡Ã Â¸Ë†: ${error.message || "Ã Â¹â‚¬Ã Â¸ÂÃ Â¸Â´Ã Â¸â€Ã Â¸â€šÃ Â¹â€°Ã Â¸Â­Ã Â¸Å“Ã Â¸Â´Ã Â¸â€Ã Â¸Å¾Ã Â¸Â¥Ã Â¸Â²Ã Â¸â€Ã Â¸Ë†Ã Â¸Â²Ã Â¸ÂÃ Â¸ÂÃ Â¸Â¥Ã Â¹â€°Ã Â¸Â­Ã Â¸â€¡"}`;
               stopScannerMedia();
+              status.textContent = `อ่าน QR ไม่สำเร็จ: ${error.message || "กรุณาลองอีกครั้ง"}`;
             } finally {
               busy = false;
             }
           }, 300);
         } catch (error) {
-          if (overlay.isConnected) {
-            status.textContent = `Ã Â¹â‚¬Ã Â¸â€ºÃ Â¸Â´Ã Â¸â€Ã Â¸ÂÃ Â¸Â¥Ã Â¹â€°Ã Â¸Â­Ã Â¸â€¡Ã Â¹â€žÃ Â¸Â¡Ã Â¹Ë†Ã Â¹â€žÃ Â¸â€Ã Â¹â€°: ${error.message || "Ã Â¸ÂÃ Â¸Â£Ã Â¸Â¸Ã Â¸â€œÃ Â¸Â²Ã Â¸Â­Ã Â¸â„¢Ã Â¸Â¸Ã Â¸ÂÃ Â¸Â²Ã Â¸â€¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¹Æ’Ã Â¸Å Ã Â¹â€°Ã Â¸ÂÃ Â¸Â¥Ã Â¹â€°Ã Â¸Â­Ã Â¸â€¡Ã Â¹ÂÃ Â¸Â¥Ã Â¹â€°Ã Â¸Â§Ã Â¸Â¥Ã Â¸Â­Ã Â¸â€¡Ã Â¹Æ’Ã Â¸Â«Ã Â¸Â¡Ã Â¹Ë†"}`;
-          }
           stopScannerMedia();
+          if (overlay.isConnected) {
+            status.textContent = `เปิดกล้องไม่สำเร็จ: ${error.message || "กรุณาอนุญาตการใช้กล้องแล้วลองอีกครั้ง"}`;
+          }
         }
       }
 
