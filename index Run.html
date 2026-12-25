@@ -932,6 +932,7 @@ video, canvas, svg { max-width: 100%; }
       let scannerOverlay = null;
       let scannerStream = null;
       let scannerInterval = null;
+      let qrDecoderPromise = null;
       let mobileSnakeDieSource = null;
       let mobileSnakeDieObserver = null;
 
@@ -1439,6 +1440,30 @@ video, canvas, svg { max-width: 100%; }
         }
       }
 
+      function loadQrDecoder() {
+        if (typeof window.jsQR === "function") return Promise.resolve(window.jsQR);
+        if (!qrDecoderPromise) {
+          qrDecoderPromise = new Promise((resolve, reject) => {
+            const script = document.createElement("script");
+            script.src = "https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js";
+            script.async = true;
+            script.onload = () => {
+              if (typeof window.jsQR === "function") {
+                resolve(window.jsQR);
+              } else {
+                reject(new Error("QR decoder did not initialize."));
+              }
+            };
+            script.onerror = () => reject(new Error("Could not load the QR decoder."));
+            document.head.append(script);
+          }).catch((error) => {
+            qrDecoderPromise = null;
+            throw error;
+          });
+        }
+        return qrDecoderPromise;
+      }
+
       async function openEmployeeScanner(card) {
         if (scannerOverlay) return;
         pendingGameCard = card;
@@ -1490,7 +1515,44 @@ video, canvas, svg { max-width: 100%; }
           return;
         }
 
-        const Detector = window.BarcodeDetector;
+        let Detector = window.BarcodeDetector;
+        if (!Detector && navigator.mediaDevices?.getUserMedia) {
+          status.textContent = "กำลังเตรียมตัวอ่าน QR...";
+          try {
+            const qrDecoder = await loadQrDecoder();
+            Detector = class {
+              static async getSupportedFormats() {
+                return ["qr_code"];
+              }
+
+              constructor() {
+                this.canvas = document.createElement("canvas");
+                this.context = this.canvas.getContext("2d", { willReadFrequently: true });
+                if (!this.context) throw new Error("Could not prepare the camera image.");
+              }
+
+              async detect(source) {
+                if (!source.videoWidth || !source.videoHeight) return [];
+                const scale = Math.min(1, 640 / Math.max(source.videoWidth, source.videoHeight));
+                const width = Math.max(1, Math.round(source.videoWidth * scale));
+                const height = Math.max(1, Math.round(source.videoHeight * scale));
+                this.canvas.width = width;
+                this.canvas.height = height;
+                this.context.drawImage(source, 0, 0, width, height);
+                const result = qrDecoder(
+                  this.context.getImageData(0, 0, width, height).data,
+                  width,
+                  height,
+                  { inversionAttempts: "attemptBoth" }
+                );
+                return result ? [{ rawValue: result.data }] : [];
+              }
+            };
+          } catch (error) {
+            status.textContent = `โหลดตัวอ่าน QR ไม่สำเร็จ: ${error.message}`;
+            return;
+          }
+        }
         if (!Detector || !navigator.mediaDevices?.getUserMedia) {
           status.textContent = "Ã Â¹â‚¬Ã Â¸Å¡Ã Â¸Â£Ã Â¸Â²Ã Â¸Â§Ã Â¹Å’Ã Â¹â‚¬Ã Â¸â€¹Ã Â¸Â­Ã Â¸Â£Ã Â¹Å’Ã Â¸â„¢Ã Â¸ÂµÃ Â¹â€°Ã Â¹â€žÃ Â¸Â¡Ã Â¹Ë†Ã Â¸Â£Ã Â¸Â­Ã Â¸â€¡Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸ÂªÃ Â¹ÂÃ Â¸ÂÃ Â¸â„¢Ã Â¸Å“Ã Â¹Ë†Ã Â¸Â²Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â¥Ã Â¹â€°Ã Â¸Â­Ã Â¸â€¡ Ã Â¸ÂÃ Â¸Â£Ã Â¸Â¸Ã Â¸â€œÃ Â¸Â²Ã Â¹Æ’Ã Â¸Å Ã Â¹â€° Chrome Ã Â¸Â«Ã Â¸Â£Ã Â¸Â·Ã Â¸Â­ Edge Ã Â¸Â£Ã Â¸Â¸Ã Â¹Ë†Ã Â¸â„¢Ã Â¸Â¥Ã Â¹Ë†Ã Â¸Â²Ã Â¸ÂªÃ Â¸Â¸Ã Â¸â€Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¸Â­Ã Â¸â„¢Ã Â¸Â¸Ã Â¸ÂÃ Â¸Â²Ã Â¸â€¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¹Æ’Ã Â¸Å Ã Â¹â€°Ã Â¸ÂÃ Â¸Â¥Ã Â¹â€°Ã Â¸Â­Ã Â¸â€¡";
           return;
