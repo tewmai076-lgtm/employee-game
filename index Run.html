@@ -1188,7 +1188,7 @@ video, canvas, svg { max-width: 100%; }
       function accessErrorMessage(error) {
         const messages = {
           NOT_AUTHORIZED: "บัตรนี้ไม่มีสิทธิ์เข้าร่วมเกม กรุณาติดต่อผู้ดูแล",
-          BADGE_NOT_AUTHORIZED: "ไม่พบบัตรพนักงานนี้ หรือบัตรถูกปิดใช้งาน",
+          BADGE_NOT_AUTHORIZED: "บัตรพนักงานนี้ถูกปิดใช้งาน กรุณาติดต่อผู้ดูแล",
           NO_ACTIVE_EVENT: "ยังไม่มีรอบกิจกรรมที่เปิดให้เล่น",
           EVENT_NOT_ACTIVE: "รอบกิจกรรมนี้ปิดแล้ว",
           GAME_ALREADY_PLAYED: "คุณใช้สิทธิ์เล่นเกมนี้แล้ว",
@@ -1277,7 +1277,9 @@ video, canvas, svg { max-width: 100%; }
           employeeSessionCache = session;
           sessionStorage.setItem(sessionStorageKey, JSON.stringify(session));
           updateEmployeeProfile();
-          statusElement.textContent = "สแกนบัตรสำเร็จ กำลังตรวจสอบสิทธิ์...";
+          statusElement.textContent = result.registered_now
+            ? "บันทึกบัตรพนักงานแล้ว กำลังตรวจสอบสิทธิ์..."
+            : "สแกนบัตรสำเร็จ กำลังตรวจสอบสิทธิ์...";
           const card = pendingGameCard;
           if (card) {
             await startGameForCard(card, session, statusElement);
