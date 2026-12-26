@@ -1669,6 +1669,8 @@ video, canvas, svg { max-width: 100%; }
         let decoder = null;
         let scanBusy = false;
         let lastDetectedValue = "";
+        let scanStartedAt = 0;
+        let barcodeReadTimeoutNotified = false;
 
         function setCameraButtons(isRunning, cameraCount = 0) {
           startButton.disabled = isRunning;
@@ -1728,6 +1730,8 @@ video, canvas, svg { max-width: 100%; }
 
         async function startScan() {
           if (!overlay.isConnected || scannerStream || badgeVerificationInProgress) return;
+          lastDetectedValue = "";
+          barcodeReadTimeoutNotified = false;
           if (!window.isSecureContext) {
             status.textContent = cameraErrorMessage();
             return;
@@ -1772,6 +1776,7 @@ video, canvas, svg { max-width: 100%; }
             ).length;
             const activeTrack = stream.getVideoTracks()[0];
             selectedCameraId = activeTrack?.getSettings?.().deviceId || selectedCameraId;
+            scanStartedAt = Date.now();
             setCameraButtons(true, cameraCount);
             status.textContent = "วางบาร์โค้ดให้ชัดในกรอบกล้อง ถือโทรศัพท์ให้นิ่ง ระบบจะอ่านอัตโนมัติ";
 
@@ -1789,6 +1794,10 @@ video, canvas, svg { max-width: 100%; }
                   await verifyEnteredCode(lastDetectedValue, scanned.format || "ไม่ทราบรูปแบบ");
                 } else if (!scanned) {
                   lastDetectedValue = "";
+                  if (!barcodeReadTimeoutNotified && Date.now() - scanStartedAt >= 8000) {
+                    barcodeReadTimeoutNotified = true;
+                    status.textContent = "ยังอ่านบาร์โค้ดไม่ได้ ลองเพิ่มแสง จัดบาร์โค้ดให้อยู่ในกรอบ หรือกรอกรหัสเอง";
+                  }
                 }
               } catch (error) {
                 stopScannerMedia();
@@ -1808,6 +1817,7 @@ video, canvas, svg { max-width: 100%; }
         startButton.addEventListener("click", startScan);
         stopButton.addEventListener("click", () => {
           stopScannerMedia();
+          lastDetectedValue = "";
           setCameraButtons(false);
           status.textContent = "หยุดสแกนแล้ว กด Start Scan เพื่อเริ่มใหม่";
         });
@@ -1832,6 +1842,7 @@ video, canvas, svg { max-width: 100%; }
               selectedCameraId = null;
             }
             stopScannerMedia();
+            lastDetectedValue = "";
             setCameraButtons(false);
             status.textContent = "กำลังสลับกล้อง...";
             await startScan();
